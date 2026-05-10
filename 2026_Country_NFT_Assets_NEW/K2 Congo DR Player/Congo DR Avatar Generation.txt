@@ -1,0 +1,25 @@
+Countries x48
+Congo DR - Mens Team
+Avatars x1000
+
+Avatar Generation Run #1
+
+(Men’s assets)
+Jersey Number x30 : 
+20x each (9,10,13,18,20) = 100 (10%)
+30x each (1,2,3,4,5,6,7,8,11,12) = 300 (30%)
+40x each (14,15,16,17,19,21,22,23,24,25,26,27,28,29,30) = 600 (60%)
+
+Hair + Facial Hair x9
+Eyes + Eyebrows x4
+Nose + Mouth x4
+Jersey Color x2 - Home 70% / Away 30%
+Skin Color x4 
+Country Flag x1
+
+(Generate ~1000)
+
+Avatar Generation - Step 2 - Apply further rarity via meta tags
+
+Dominant Leg (80% Right, 20% Left)
+Style of Play (40% Attacking, 40% Defensive, 20% Creative)

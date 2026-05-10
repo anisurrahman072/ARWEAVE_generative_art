@@ -41,7 +41,7 @@ const buildSetup = () => {
 const getRarityWeight = (_str) => {
   let nameWithoutExtension = _str.slice(0, -4);
   var nameWithoutWeight = Number(
-    nameWithoutExtension.split(rarityDelimiter).pop()
+    nameWithoutExtension.split(rarityDelimiter).pop(),
   );
   if (isNaN(nameWithoutWeight)) {
     nameWithoutWeight = 1;
@@ -103,7 +103,7 @@ const layersSetup = (layersOrder) => {
 const saveImage = (_editionCount) => {
   fs.writeFileSync(
     `${buildDir}/images/${_editionCount}.png`,
-    canvas.toBuffer("image/png")
+    canvas.toBuffer("image/png"),
   );
 };
 
@@ -130,28 +130,27 @@ const addMetadata = (_dna, _edition) => {
     attributes: attributesList,
   };
   if (network == NETWORK.sol) {
+    ////// ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+    let customEditionName = _edition + 1000;
+    let customEditionForImage = _edition + 0; // For 2nd Candy Machine of 200 NFTs
     tempMetadata = {
       //Added metadata for solana
-      name: tempMetadata.name,
-      symbol: solanaMetadata.symbol,
-      description: tempMetadata.description,
-      //Added metadata for solana
-      seller_fee_basis_points: solanaMetadata.seller_fee_basis_points,
-      image: `image.png`,
-      //Added metadata for solana
-      external_url: solanaMetadata.external_url,
+      name: `${namePrefix} #${customEditionName}`,
+      description: description,
+      image: `${customEditionForImage}.png`,
+      external_url: `https://superbase.camp/`,
       edition: _edition,
       ...extraMetadata,
       attributes: tempMetadata.attributes,
       properties: {
         files: [
           {
-            uri: "image.png",
+            uri: `${customEditionForImage}.png`,
             type: "image/png",
           },
         ],
         category: "image",
-        creators: solanaMetadata.creators,
+        // creators: solanaMetadata.creators,
       },
     };
   }
@@ -190,14 +189,14 @@ const drawElement = (_renderObject, _index, _layersLen) => {
         `${_renderObject.layer.name}${text.spacer}${_renderObject.layer.selectedElement.name}`,
         text.xGap,
         text.yGap * (_index + 1),
-        text.size
+        text.size,
       )
     : ctx.drawImage(
         _renderObject.loadedImage,
         0,
         0,
         format.width,
-        format.height
+        format.height,
       );
 
   addAttributes(_renderObject);
@@ -206,7 +205,7 @@ const drawElement = (_renderObject, _index, _layersLen) => {
 const constructLayerToDna = (_dna = "", _layers = []) => {
   let mappedDnaToLayers = _layers.map((layer, index) => {
     let selectedElement = layer.elements.find(
-      (e) => e.id == cleanDna(_dna.split(DNA_DELIMITER)[index])
+      (e) => e.id == cleanDna(_dna.split(DNA_DELIMITER)[index]),
     );
     return {
       name: layer.name,
@@ -279,7 +278,7 @@ const createDna = (_layers) => {
         return randNum.push(
           `${layer.elements[i].id}:${layer.elements[i].filename}${
             layer.bypassDNA ? "?bypassDNA=true" : ""
-          }`
+          }`,
         );
       }
     }
@@ -295,12 +294,12 @@ const saveMetaDataSingleFile = (_editionCount) => {
   let metadata = metadataList.find((meta) => meta.edition == _editionCount);
   debugLogs
     ? console.log(
-        `Writing metadata for ${_editionCount}: ${JSON.stringify(metadata)}`
+        `Writing metadata for ${_editionCount}: ${JSON.stringify(metadata)}`,
       )
     : null;
   fs.writeFileSync(
     `${buildDir}/json/${_editionCount}.json`,
-    JSON.stringify(metadata, null, 2)
+    JSON.stringify(metadata, null, 2),
   );
 };
 
@@ -338,7 +337,7 @@ const startCreating = async () => {
     : null;
   while (layerConfigIndex < layerConfigurations.length) {
     const layers = layersSetup(
-      layerConfigurations[layerConfigIndex].layersOrder
+      layerConfigurations[layerConfigIndex].layersOrder,
     );
     while (
       editionCount <= layerConfigurations[layerConfigIndex].growEditionSizeTo
@@ -362,7 +361,7 @@ const startCreating = async () => {
             drawElement(
               renderObject,
               index,
-              layerConfigurations[layerConfigIndex].layersOrder.length
+              layerConfigurations[layerConfigIndex].layersOrder.length,
             );
           });
 
@@ -374,8 +373,8 @@ const startCreating = async () => {
           saveMetaDataSingleFile(abstractedIndexes[0]);
           console.log(
             `Created edition: ${abstractedIndexes[0]}, with DNA: ${sha1(
-              newDna
-            )}`
+              newDna,
+            )}`,
           );
         });
         dnaList.add(filterDNAOptions(newDna));
@@ -386,7 +385,7 @@ const startCreating = async () => {
         failedCount++;
         if (failedCount >= uniqueDnaTorrance) {
           console.log(
-            `You need more layers or elements to grow your edition to ${layerConfigurations[layerConfigIndex].growEditionSizeTo} artworks!`
+            `You need more layers or elements to grow your edition to ${layerConfigurations[layerConfigIndex].growEditionSizeTo} artworks!`,
           );
           process.exit();
         }
