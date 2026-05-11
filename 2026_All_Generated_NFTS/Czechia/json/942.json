@@ -1,0 +1,45 @@
+{
+  "name": "Czechia - Player #942",
+  "description": "A Mixed Reality Gaming company with a multi-sport scorekeeping app, sports equipment product line and a collection of player and team NfTs that unlock special features within the app.",
+  "image": "######/942.png",
+  "edition": 942,
+  "date": 1778480111102,
+  "attributes": [
+    {
+      "trait_type": "Flag",
+      "value": "Hexagon Flag Czechia"
+    },
+    {
+      "trait_type": "Skin",
+      "value": "Light"
+    },
+    {
+      "trait_type": "Mouth",
+      "value": "Concerned"
+    },
+    {
+      "trait_type": "Eyebrows",
+      "value": "Natural Flat Squint"
+    },
+    {
+      "trait_type": "Jersey",
+      "value": "Jersey Czechia Away"
+    },
+    {
+      "trait_type": "Hair",
+      "value": "Hair Dreads Brown"
+    },
+    {
+      "trait_type": "Dominant Leg",
+      "value": "Right"
+    },
+    {
+      "trait_type": "Position",
+      "value": "Attacking"
+    },
+    {
+      "trait_type": "Jersey Number",
+      "value": "29"
+    }
+  ]
+}

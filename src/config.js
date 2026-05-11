@@ -2,35 +2,24 @@ const basePath = process.cwd();
 const { MODE } = require(`${basePath}/constants/blend_Mode.js`);
 const { NETWORK } = require(`${basePath}/constants/network.js`);
 
-const network = NETWORK.eth; // change to .sol if use solana
+const network = NETWORK.eth;
 
 // General metadata for Ethereum
-const namePrefix = "South Africa - Player";
+const namePrefix = "Bosnia - Player";
 const description =
   "A Mixed Reality Gaming company with a multi-sport scorekeeping app, sports equipment product line and a collection of player and team NfTs that unlock special features within the app.";
 const baseUri = "######";
 
-// If you have selected Solana then the collection starts from 0 automatically
-
-const JERSY_NUMBERS_FOR_20_EACH = [1, 10, 12, 13, 18];
-const JERSY_NUMBERS_FOR_30_EACH = [2, 3, 4, 5, 6, 7, 8, 9, 11, 14];
-const JERSY_NUMBERS_FOR_40_EACH = [
-  15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
-];
-
 const layerConfigurations = [
-  //  +++++++++++++ 20 Each Start +++++++++++++
-  //  +++++++++++++ 20 Each Start +++++++++++++
-  //  +++++++++++++ 20 Each Start +++++++++++++
   {
     growEditionSizeTo: 20,
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -44,7 +33,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_20_EACH[0]}`,
+        name: "JerseyNumber_8",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -57,10 +46,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -74,7 +63,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_20_EACH[1]}`,
+        name: "JerseyNumber_9",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -87,10 +76,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -104,7 +93,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_20_EACH[2]}`,
+        name: "JerseyNumber_10",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -117,10 +106,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -134,7 +123,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_20_EACH[3]}`,
+        name: "JerseyNumber_17",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -147,10 +136,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -164,7 +153,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_20_EACH[4]}`,
+        name: "JerseyNumber_20",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -172,19 +161,15 @@ const layerConfigurations = [
       },
     ],
   },
-
-  //  +++++++++++++ 30 Each Start +++++++++++++
-  //  +++++++++++++ 30 Each Start +++++++++++++
-  //  +++++++++++++ 30 Each Start +++++++++++++
   {
     growEditionSizeTo: 130,
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -198,7 +183,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_30_EACH[0]}`,
+        name: "JerseyNumber_1",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -211,10 +196,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -228,7 +213,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_30_EACH[1]}`,
+        name: "JerseyNumber_2",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -241,10 +226,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -258,7 +243,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_30_EACH[2]}`,
+        name: "JerseyNumber_3",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -271,10 +256,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -288,7 +273,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_30_EACH[3]}`,
+        name: "JerseyNumber_4",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -301,10 +286,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -318,7 +303,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_30_EACH[4]}`,
+        name: "JerseyNumber_5",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -331,10 +316,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -348,7 +333,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_30_EACH[5]}`,
+        name: "JerseyNumber_6",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -361,10 +346,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -378,7 +363,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_30_EACH[6]}`,
+        name: "JerseyNumber_7",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -391,10 +376,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -408,7 +393,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_30_EACH[7]}`,
+        name: "JerseyNumber_11",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -421,10 +406,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -438,7 +423,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_30_EACH[8]}`,
+        name: "JerseyNumber_12",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -451,10 +436,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -468,7 +453,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_30_EACH[9]}`,
+        name: "JerseyNumber_13",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -476,19 +461,15 @@ const layerConfigurations = [
       },
     ],
   },
-
-  //  +++++++++++++ 40 Each Start +++++++++++++
-  //  +++++++++++++ 40 Each Start +++++++++++++
-  //  +++++++++++++ 40 Each Start +++++++++++++
   {
     growEditionSizeTo: 440,
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -502,7 +483,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[0]}`,
+        name: "JerseyNumber_14",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -515,10 +496,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -532,7 +513,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[1]}`,
+        name: "JerseyNumber_15",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -545,10 +526,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -562,7 +543,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[2]}`,
+        name: "JerseyNumber_16",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -575,10 +556,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -592,7 +573,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[3]}`,
+        name: "JerseyNumber_18",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -605,10 +586,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -622,7 +603,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[4]}`,
+        name: "JerseyNumber_19",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -635,10 +616,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -652,7 +633,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[5]}`,
+        name: "JerseyNumber_21",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -665,10 +646,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -682,7 +663,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[6]}`,
+        name: "JerseyNumber_22",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -695,10 +676,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -712,7 +693,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[7]}`,
+        name: "JerseyNumber_23",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -725,10 +706,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -742,7 +723,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[8]}`,
+        name: "JerseyNumber_24",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -755,10 +736,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -772,7 +753,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[9]}`,
+        name: "JerseyNumber_25",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -785,10 +766,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -802,7 +783,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[10]}`,
+        name: "JerseyNumber_26",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -815,10 +796,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -832,7 +813,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[11]}`,
+        name: "JerseyNumber_27",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -845,10 +826,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -862,7 +843,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[12]}`,
+        name: "JerseyNumber_28",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -875,10 +856,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -892,7 +873,7 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[13]}`,
+        name: "JerseyNumber_29",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
@@ -905,10 +886,10 @@ const layerConfigurations = [
     layersOrder: [
       { name: "Flag" },
       { name: "Skin" },
-      { name: "Hair" },
       { name: "Mouth" },
       { name: "Eyebrows" },
       { name: "Jersey" },
+      { name: "Hair" },
       {
         name: "Dominant Leg",
         options: {
@@ -922,19 +903,18 @@ const layerConfigurations = [
         },
       },
       {
-        name: `JerseyNumber_${JERSY_NUMBERS_FOR_40_EACH[14]}`,
+        name: "JerseyNumber_30",
         options: {
           displayName: "Jersey Number",
           bypassDNA: true,
         },
       },
     ],
-  },
+  }
 ];
 
 const shuffleLayerConfigurations = false;
 
-// Image Format
 const format = {
   width: 1000,
   height: 1000,
@@ -969,7 +949,7 @@ const extraMetadata = {};
 
 const rarityDelimiter = "#";
 
-const uniqueDnaTorrance = 10000; // change this value
+const uniqueDnaTorrance = 10000;
 
 const preview = {
   thumbPerRow: 5,

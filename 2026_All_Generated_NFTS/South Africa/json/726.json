@@ -1,0 +1,45 @@
+{
+  "name": "South Africa - Player #726",
+  "description": "A Mixed Reality Gaming company with a multi-sport scorekeeping app, sports equipment product line and a collection of player and team NfTs that unlock special features within the app.",
+  "image": "######/726.png",
+  "edition": 726,
+  "date": 1778478286482,
+  "attributes": [
+    {
+      "trait_type": "Flag",
+      "value": "South Africa"
+    },
+    {
+      "trait_type": "Skin",
+      "value": "Brown"
+    },
+    {
+      "trait_type": "Mouth",
+      "value": "Brood"
+    },
+    {
+      "trait_type": "Eyebrows",
+      "value": "Natural Angry Happy"
+    },
+    {
+      "trait_type": "Jersey",
+      "value": "Jersey South Africa Away"
+    },
+    {
+      "trait_type": "Hair",
+      "value": "Hair Frizzle Brown Dark Beard Light Brown"
+    },
+    {
+      "trait_type": "Dominant Leg",
+      "value": "Right"
+    },
+    {
+      "trait_type": "Position",
+      "value": "Attacking"
+    },
+    {
+      "trait_type": "Jersey Number",
+      "value": "24"
+    }
+  ]
+}

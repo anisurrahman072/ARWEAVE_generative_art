@@ -396,4 +396,236 @@ const startCreating = async () => {
   writeMetaData(JSON.stringify(metadataList, null, 2));
 };
 
-module.exports = { startCreating, buildSetup, getElements };
+// ---------------------------------------------------------------------------
+// RESUME ENGINE
+// Reconstructs DNA and metadata from an interrupted build/ directory so that
+// generation can continue exactly where it left off — no duplicate editions.
+// ---------------------------------------------------------------------------
+
+/**
+ * Rebuild the filtered DNA string for one NFT from its saved JSON attributes.
+ * Only the six non-bypassDNA layers (Flag, Skin, Hair, Mouth, Eyebrows, Jersey)
+ * participate in the uniqueness check, so those are the only ones we reconstruct.
+ */
+const rebuildDnaFromMetadata = (attributes) => {
+  const nonBypassTraits = ["Flag", "Skin", "Hair", "Mouth", "Eyebrows", "Jersey"];
+  const fragments = [];
+
+  for (const traitType of nonBypassTraits) {
+    const attr = attributes.find((a) => a.trait_type === traitType);
+    if (!attr) continue;
+
+    const layerPath = `${layersDir}/${traitType}/`;
+    if (!fs.existsSync(layerPath)) return null;
+
+    const files = fs
+      .readdirSync(layerPath)
+      .filter((item) => !/(^|\/)\.[^\/\.]/g.test(item));
+
+    let found = false;
+    for (let i = 0; i < files.length; i++) {
+      if (cleanName(files[i]) === attr.value) {
+        fragments.push(`${i}:${files[i]}`);
+        found = true;
+        break;
+      }
+    }
+    if (!found) return null;
+  }
+
+  return fragments.join(DNA_DELIMITER);
+};
+
+/**
+ * Scans build/ to find all safely completed editions (both image AND JSON
+ * exist). Orphaned files (one present without the other) are deleted so the
+ * partial edition is re-generated cleanly.
+ *
+ * Returns:
+ *   startFrom        — next edition number to generate
+ *   dnaSet           — Set of filtered-DNA strings already used
+ *   existingMetadata — Array of metadata objects already saved
+ */
+const getResumeState = () => {
+  const jsonDir = `${buildDir}/json`;
+  const imgDir  = `${buildDir}/images`;
+
+  if (!fs.existsSync(jsonDir) || !fs.existsSync(imgDir)) {
+    return { startFrom: 1, dnaSet: new Set(), existingMetadata: [] };
+  }
+
+  // Collect all numbered JSON editions, sorted ascending
+  const jsonEditions = fs
+    .readdirSync(jsonDir)
+    .filter((f) => /^\d+\.json$/.test(f))
+    .map((f) => parseInt(f, 10))
+    .sort((a, b) => a - b);
+
+  const dnaSet = new Set();
+  const existingMetadata = [];
+  let lastGoodEdition = 0;
+
+  for (const edition of jsonEditions) {
+    const jsonPath = `${jsonDir}/${edition}.json`;
+    const imgPath  = `${imgDir}/${edition}.png`;
+
+    // JSON exists but image missing → orphan JSON, delete and stop scanning
+    if (!fs.existsSync(imgPath)) {
+      console.log(`  [RESUME] Edition ${edition}: JSON without image — removing orphan JSON`);
+      fs.unlinkSync(jsonPath);
+      break;
+    }
+
+    // Try to parse JSON
+    let meta;
+    try {
+      meta = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+    } catch (_) {
+      console.log(`  [RESUME] Edition ${edition}: corrupt JSON — removing and stopping`);
+      fs.unlinkSync(jsonPath);
+      fs.unlinkSync(imgPath);
+      break;
+    }
+
+    // Reconstruct DNA and register it so future generations don't duplicate
+    const dna = rebuildDnaFromMetadata(meta.attributes || []);
+    if (dna) dnaSet.add(dna);
+
+    existingMetadata.push(meta);
+    lastGoodEdition = edition;
+  }
+
+  // Also remove any orphan images (image without JSON) beyond lastGoodEdition
+  const imgFiles = fs
+    .readdirSync(imgDir)
+    .filter((f) => /^\d+\.png$/.test(f))
+    .map((f) => parseInt(f, 10));
+
+  for (const edition of imgFiles) {
+    if (edition > lastGoodEdition) {
+      const imgPath  = `${imgDir}/${edition}.png`;
+      const jsonPath = `${jsonDir}/${edition}.json`;
+      if (!fs.existsSync(jsonPath)) {
+        console.log(`  [RESUME] Edition ${edition}: image without JSON — removing orphan image`);
+        fs.unlinkSync(imgPath);
+      }
+    }
+  }
+
+  return { startFrom: lastGoodEdition + 1, dnaSet, existingMetadata };
+};
+
+/**
+ * Like buildSetup() but does NOT wipe existing content.
+ * Creates the directories if they are absent, leaves them alone if present.
+ */
+const buildSetupKeepExisting = () => {
+  if (!fs.existsSync(buildDir))             fs.mkdirSync(buildDir);
+  if (!fs.existsSync(`${buildDir}/json`))   fs.mkdirSync(`${buildDir}/json`);
+  if (!fs.existsSync(`${buildDir}/images`)) fs.mkdirSync(`${buildDir}/images`);
+};
+
+/**
+ * Resume-aware counterpart to startCreating().
+ * Pre-loads already-known DNAs and metadata, then continues from startFrom.
+ */
+const startCreatingResume = async (startFrom, preloadedDna, existingMetadata) => {
+  // Pre-load known DNA so we never duplicate an existing edition
+  preloadedDna.forEach((dna) => dnaList.add(dna));
+
+  // Pre-load existing metadata so the final _metadata.json is complete
+  existingMetadata.forEach((meta) => metadataList.push(meta));
+
+  const totalEditions =
+    layerConfigurations[layerConfigurations.length - 1].growEditionSizeTo;
+
+  if (startFrom > totalEditions) {
+    console.log("  [RESUME] All editions already complete — writing final metadata file.");
+    writeMetaData(JSON.stringify(metadataList, null, 2));
+    return;
+  }
+
+  console.log(`  [RESUME] Resuming from edition ${startFrom} of ${totalEditions}`);
+
+  // Find the layerConfigurations index that covers startFrom
+  let layerConfigIndex = 0;
+  while (
+    layerConfigIndex < layerConfigurations.length - 1 &&
+    startFrom > layerConfigurations[layerConfigIndex].growEditionSizeTo
+  ) {
+    layerConfigIndex++;
+  }
+
+  // Build the remaining edition numbers
+  let abstractedIndexes = [];
+  for (let i = startFrom; i <= totalEditions; i++) {
+    abstractedIndexes.push(i);
+  }
+
+  let editionCount = startFrom;
+  let failedCount  = 0;
+
+  while (layerConfigIndex < layerConfigurations.length) {
+    const layers = layersSetup(
+      layerConfigurations[layerConfigIndex].layersOrder
+    );
+
+    while (editionCount <= layerConfigurations[layerConfigIndex].growEditionSizeTo) {
+      let newDna = createDna(layers);
+
+      if (isDnaUnique(dnaList, newDna)) {
+        let results = constructLayerToDna(newDna, layers);
+        let loadedElements = [];
+
+        results.forEach((layer) => {
+          loadedElements.push(loadLayerImg(layer));
+        });
+
+        await Promise.all(loadedElements).then((renderObjectArray) => {
+          ctx.clearRect(0, 0, format.width, format.height);
+          if (background.generate) drawBackground();
+
+          renderObjectArray.forEach((renderObject, index) => {
+            drawElement(
+              renderObject,
+              index,
+              layerConfigurations[layerConfigIndex].layersOrder.length
+            );
+          });
+
+          saveImage(abstractedIndexes[0]);
+          addMetadata(newDna, abstractedIndexes[0]);
+          saveMetaDataSingleFile(abstractedIndexes[0]);
+          console.log(
+            `Created edition: ${abstractedIndexes[0]}, with DNA: ${sha1(newDna)}`
+          );
+        });
+
+        dnaList.add(filterDNAOptions(newDna));
+        editionCount++;
+        abstractedIndexes.shift();
+      } else {
+        console.log("DNA exists!");
+        failedCount++;
+        if (failedCount >= uniqueDnaTorrance) {
+          console.log(
+            `You need more layers or elements to grow your edition to ${layerConfigurations[layerConfigIndex].growEditionSizeTo} artworks!`
+          );
+          process.exit();
+        }
+      }
+    }
+    layerConfigIndex++;
+  }
+
+  writeMetaData(JSON.stringify(metadataList, null, 2));
+};
+
+module.exports = {
+  startCreating,
+  buildSetup,
+  getElements,
+  getResumeState,
+  buildSetupKeepExisting,
+  startCreatingResume,
+};
